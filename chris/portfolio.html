@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Christus — Developer Portfolio</title>
+  <meta name="description" content="Christus — Web Developer. Creative coding portfolio with project gallery and image space." />
+
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent1:#7c5cff;
+      --accent2:#00d4ff;
+      --glass: rgba(255,255,255,0.04);
+      --muted: #98a0b3;
+      --maxw:1100px;
+      --radius:14px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(124,92,255,0.12), transparent),
+                  radial-gradient(900px 400px at 90% 90%, rgba(0,212,255,0.06), transparent),
+                  var(--bg);
+      color:#e8eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      padding:32px 18px;
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+      gap:18px;  
+    }
+
+    .wrap{
+        width: 100%;
+        max-width:var(--maxw)
+    }
+
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      margin-bottom:22px;
+    }
+
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{
+      width:56px;height:56px;border-radius:12px;
+      background:linear-gradient(135deg,var(--accent1),var(--accent2));
+      display:grid;place-items:center;font-weight:700;font-size:20px;color:#021124;box-shadow:0 6px 20px rgba(0,0,0,0.6)
+    }
+    nav{display:flex;gap:10px}
+    .nav-link{padding:8px 12px;border-radius:10px;color:var(--muted);text-decoration:none;font-weight:600}
+    .nav-link:hover{color:#fff;background:var(--glass)}
+
+    main{display:grid;grid-template-columns:1fr 380px;gap:20px;align-items:start}
+
+    /* Hero / left column */
+    .hero{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:26px;border-radius:var(--radius);box-shadow:0 10px 30px rgba(2,6,23,0.6)}
+    .intro{display:flex;gap:18px}
+    .avatar{width:110px;height:110px;border-radius:16px;overflow:hidden;flex:0 0 110px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:grid;place-items:center;font-size:42px;color:#021124}
+    .who{flex:1}
+    h1{margin:0;font-size:28px}
+    .meta{color:var(--muted);margin-top:6px}
+
+    .badges{display:flex;gap:10px;margin-top:14px}
+    .badge{background:linear-gradient(90deg,rgba(255,255,255,0.02),transparent);padding:8px 10px;border-radius:10px;font-weight:700;color:var(--muted);font-size:13px}
+
+    /* Projects grid */
+    .projects{margin-top:22px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);}
+    .project-thumb{height:120px;border-radius:8px;overflow:hidden;background:#08101b}
+    .project-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+    .proj-title{margin:10px 0 6px;font-weight:700}
+    .proj-desc{color:var(--muted);font-size:13px}
+
+    /* Right column */
+    .aside{position:sticky;top:26px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:18px;border-radius:var(--radius);border:1px solid rgba(255,255,255,0.03)}
+    .contact-card{display:flex;flex-direction:column;gap:10px}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#021124;font-weight:800;border:none;cursor:pointer;text-decoration:none}
+    .muted{color:var(--muted);font-size:14px}
+
+    /* Image gallery */
+    .gallery{margin-top:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .gimg{aspect-ratio:4/3;border-radius:10px;overflow:hidden;cursor:pointer;transition:transform .25s}
+    .gimg img{width:100%;height:100%;object-fit:cover;display:block}
+    .gimg:hover{transform:translateY(-6px) scale(1.02)}
+
+    /* Lightbox */
+    .lightbox{position:fixed;inset:0;background:rgba(2,6,23,0.85);display:none;place-items:center;padding:24px;z-index:60}
+    .lightbox.open{display:grid}
+    .lightbox img{max-width:min(90%,1100px);max-height:90vh;border-radius:12px;box-shadow:0 30px 80px rgba(2,6,23,0.8)}
+    .close{position:absolute;top:18px;right:18px;background:rgba(255,255,255,0.06);border-radius:10px;padding:10px;cursor:pointer}
+
+    footer{margin-top:22px;color:var(--muted);font-size:13px;text-align:center}
+
+    /* Responsive */
+    @media (max-width:980px){main{grid-template-columns:1fr} .aside{position:relative;top:0}}
+    @media (max-width:640px){.projects{grid-template-columns:1fr} .gallery{grid-template-columns:repeat(2,1fr)} .avatar{width:88px;height:88px}}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">C</div>
+        <div>
+          <div style="font-weight:800">Christus</div>
+          <div style="font-size:12px;color:var(--muted)">Web Developer • Creative Coder</div>
+        </div>
+      </div>
+
+      <nav>
+        <a class="nav-link" href="#projects">Projects</a>
+        <a class="nav-link" href="#gallery">Image Space</a>
+        <a class="nav-link" href="#contact">Contact</a>
+        <a class="nav-link" href="#" onclick="downloadCV()">Download CV</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="intro">
+          <div class="avatar">C</div>
+          <div class="who">
+            <h1>Hi — I'm Christus</h1>
+            <div class="meta">I build fast, accessible websites and small web apps. I love clean UI, clever code, and creative image layouts.</div>
+
+            <div class="badges">
+              <div class="badge">JavaScript</div>
+              <div class="badge">React</div>
+              <div class="badge">Node.js</div>
+              <div class="badge">UI/UX</div>
+            </div>
+
+            <div style="margin-top:14px">
+              <a class="btn" href="#projects">See my work</a>
+            </div>
+          </div>
+        </div>
+
+        <div id="projects" class="projects">
+          <!-- Project 1 -->
+          <article class="card">
+            <div class="project-thumb"><img loading="lazy" src="https://picsum.photos/seed/p1/800/600" alt="Project screenshot 1"></div>
+            <div class="proj-title">Interactive To‑Do App</div>
+            <p class="proj-desc">A minimalist to‑do app with drag-and-drop, local storage and keyboard shortcuts. Built with React and modern hooks.</p>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="card">
+            <div class="project-thumb"><img loading="lazy" src="https://picsum.photos/seed/p2/800/600" alt="Project screenshot 2"></div>
+            <div class="proj-title">Portfolio CMS</div>
+            <p class="proj-desc">Custom content manager to add/edit portfolio items quickly. Node + Express back-end with a JSON store.</p>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="card">
+            <div class="project-thumb"><img loading="lazy" src="https://picsum.photos/seed/p3/800/600" alt="Project screenshot 3"></div>
+            <div class="proj-title">Realtime Chat</div>
+            <p class="proj-desc">Socket-based chat with rooms and typing indicators. Lightweight and mobile-first design.</p>
+          </article>
+
+          <!-- Project 4 -->
+          <article class="card">
+            <div class="project-thumb"><img loading="lazy" src="https://picsum.photos/seed/p4/800/600" alt="Project screenshot 4"></div>
+            <div class="proj-title">Data Dashboard</div>
+            <p class="proj-desc">Small analytics dashboard with charts and filters. Uses Recharts and a Node data API.</p>
+          </article>
+        </div>
+
+        <footer>Want me to add live links or code repos? Tell me and I&apos;ll wire them in.</footer>
+      </section>
+
+      <aside class="aside">
+        <div class="contact-card">
+          <div style="font-weight:800">Contact</div>
+          <div class="muted">Email</div>
+          <div style="font-weight:700">christus@example.com</div>
+
+          <div style="margin-top:8px"><a class="btn" href="mailto:christus@example.com">Say hello</a></div>
+
+          <div style="margin-top:12px">
+            <div class="muted">Quick Links</div>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <a class="nav-link" href="#">GitHub</a>
+              <a class="nav-link" href="#">LinkedIn</a>
+            </div>
+          </div>
+
+          <div id="gallery" style="margin-top:14px">
+            <div class="muted">Image space</div>
+            <div class="gallery">
+              <div class="gimg" onclick="openLight(0)"><img loading="lazy" src="https://picsum.photos/seed/g1/600/450" alt="Gallery 1"></div>
+              <div class="gimg" onclick="openLight(1)"><img loading="lazy" src="https://picsum.photos/seed/g2/600/450" alt="Gallery 2"></div>
+              <div class="gimg" onclick="openLight(2)"><img loading="lazy" src="https://picsum.photos/seed/g3/600/450" alt="Gallery 3"></div>
+              <div class="gimg" onclick="openLight(3)"><img loading="lazy" src="https://picsum.photos/seed/g4/600/450" alt="Gallery 4"></div>
+              <div class="gimg" onclick="openLight(4)"><img loading="lazy" src="https://picsum.photos/seed/g5/600/450" alt="Gallery 5"></div>
+              <div class="gimg" onclick="openLight(5)"><img loading="lazy" src="https://picsum.photos/seed/g6/600/450" alt="Gallery 6"></div>
+            </div>
+          </div>
+
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" onclick="closeLight()">
+    <button class="close" onclick="closeLight(event)">✕</button>
+    <img id="lightboxImg" src="" alt="Expanded image">
+  </div>
+
+  <script>
+    const imgs = [
+      'https://picsum.photos/seed/g1/1600/1000',
+      'https://picsum.photos/seed/g2/1600/1000',
+      'https://picsum.photos/seed/g3/1600/1000',
+      'https://picsum.photos/seed/g4/1600/1000',
+      'https://picsum.photos/seed/g5/1600/1000',
+      'https://picsum.photos/seed/g6/1600/1000',
+    ];
+
+    function openLight(i){
+      const lb = document.getElementById('lightbox');
+      const img = document.getElementById('lightboxImg');
+      img.src = imgs[i];
+      lb.classList.add('open');
+    }
+    function closeLight(e){
+      if(e && e.target && e.target.classList && e.target.classList.contains('close')){
+        e.stopPropagation();
+      }
+      const lb = document.getElementById('lightbox');
+      lb.classList.remove('open');
+    }
+
+    // Download a simple CV (generated on the fly)
+    function downloadCV(){
+      const cv = `Christus - Web Developer\n\nEmail: christus@example.com\nSkills: JavaScript, React, Node.js, HTML, CSS\nProjects: Interactive To-Do, Portfolio CMS, Realtime Chat, Data Dashboard`;
+      const blob = new Blob([cv],{type:'text/plain'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'Christus-CV.txt'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    }
+
+    // Small enhancement: update avatar initials automatically
+    document.addEventListener('DOMContentLoaded', ()=>{
+      const avatar = document.querySelector('.avatar');
+      avatar.textContent = 'C';
+    });
+  </script>
+</body>
+</html>
